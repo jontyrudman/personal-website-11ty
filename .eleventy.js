@@ -1,6 +1,6 @@
-const rssPlugin = require("@11ty/eleventy-plugin-rss");
+const { rssPlugin } = require("@11ty/eleventy-plugin-rss");
 const sass = require("sass");
-const htmlmin = require("html-minifier");
+const htmlmin = require("html-minifier-terser");
 
 function fixCircularReferences() {
   const defs = {};
