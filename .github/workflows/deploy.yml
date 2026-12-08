@@ -15,10 +15,10 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [20.18.0]
+        node-version: [22.11.0]
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
         with:
           lfs: true
       - name: Check out LFS objects
