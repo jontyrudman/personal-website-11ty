@@ -1,4 +1,3 @@
-const { rssPlugin } = require("@11ty/eleventy-plugin-rss");
 const sass = require("sass");
 const htmlmin = require("html-minifier-terser");
 
@@ -13,7 +12,8 @@ function fixCircularReferences() {
   };
 }
 
-module.exports = (eleventyConfig) => {
+module.exports = async (eleventyConfig) => {
+  const { rssPlugin } = await import("@11ty/eleventy-plugin-rss");
   // Compile SCSS
   eleventyConfig.addTemplateFormats("scss");
   eleventyConfig.addExtension("scss", {
