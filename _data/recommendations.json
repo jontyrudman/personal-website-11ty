@@ -1,17 +1,25 @@
 {
-  "ideas": [
+  "music": [
     {
-      "title": "Issue No. 029: Live Near Your Friends",
-      "url": "https://headlines.beehiiv.com/p/issue-no-029-live-near-your-friends",
-      "notes": "there are many benefits to living in close proximity to your best friends"
+      "title": "Friend World by Do Nothing",
+      "url": "https://thebanddonothing.bandcamp.com/album/friend-world"
     },
     {
-      "title": "American society wasn’t always so car-centric. Our future doesn’t have to be, either.",
-      "url": "https://yaleclimateconnections.org/2023/10/american-society-wasnt-always-so-car-centric-our-future-doesnt-have-to-be-either/",
-      "notes": "I wish this weren't also relevant in the UK, but it is"
-    }
-  ],
-  "music": [
+      "title": "Grace, Flair and Distance by jo from school",
+      "url": "https://jofromschool.bandcamp.com/album/grace-flair-and-distance"
+    },
+    {
+      "title": "The Mocking Stars by LAUSSE THE CAT",
+      "url": "https://laussethecat.bandcamp.com/album/the-mocking-stars"
+    },
+    {
+      "title": "Imaginal Disk by Magdalena Bay",
+      "url": "https://magdalenabay.bandcamp.com/album/imaginal-disk"
+    },
+    {
+      "title": "yoyo by A Beacon School",
+      "url": "https://abeaconschool.bandcamp.com/album/yoyo"
+    },
     {
       "title": "Windswept Adan by Ichiko Aoba",
       "url": "https://ichikoaoba.bandcamp.com/album/windswept-adan"
@@ -31,6 +39,21 @@
       "title": "Rafał Pastuszak",
       "url": "https://sonnet.io/",
       "notes": "another example of beautiful and clean design"
+    },
+    {
+      "title": "Fabien Sanglard",
+      "url": "https://fabiensanglard.net/",
+      "notes": "talks about loads of interesting stuff and retro hardware"
+    },
+    {
+      "title": "Nathan Cheng",
+      "url": "https://nathancheng.fyi/",
+      "notes": "has really cool notes-based website and still writes a lot"
+    },
+    {
+      "title": "Elliott Cost",
+      "url": "https://elliott.computer/",
+      "notes": "does fun and whimsical internet art"
     }
   ]
 }

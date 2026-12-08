@@ -109,14 +109,70 @@ layout: layouts/main.liquid
   {% endcomment %}
   <div id="gallery-grid">
     {%- for image in pinboard reversed -%}
-      <div class="card gallery-card">
-        <div class="gallery-image">
-          <a>
-            <img src="{{ image.img }}" />
-          </a>
-        </div>
-        <p class="no-margin">{{ image.description }}</p>
+      <div class="mosaic-item card">
+        <img src="{{ image.img }}" />
       </div>
     {%- endfor -%}
   </div>
 </main>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var grid = document.getElementById("gallery-grid");
+    var items = Array.prototype.slice.call(grid.children);
+    var bp = 950;
+    var wide = [];
+
+    function makeRow(className) {
+      var row = document.createElement("div");
+      row.className = className;
+      return row;
+    }
+
+    function layout() {
+      while (grid.firstChild) grid.removeChild(grid.firstChild);
+
+      if (window.innerWidth >= bp) {
+        var row = null;
+
+        items.forEach(function (item, i) {
+          if (wide[i]) {
+            if (row) { grid.appendChild(row); row = null; }
+            var full = makeRow("mosaic-row-full");
+            full.appendChild(item);
+            grid.appendChild(full);
+          } else {
+            if (!row) row = makeRow("mosaic-row");
+            row.appendChild(item);
+            if (row.children.length === 2) {
+              grid.appendChild(row);
+              row = null;
+            }
+          }
+        });
+        if (row) grid.appendChild(row);
+      } else {
+        items.forEach(function (item) { grid.appendChild(item); });
+      }
+    }
+
+    // Determine wide/tall from each image's natural dimensions
+    var imgs = items.map(function (item) { return item.querySelector("img"); });
+    var pending = imgs.length;
+
+    function countDown() {
+      pending--;
+      if (pending === 0) {
+        imgs.forEach(function (img, i) { wide[i] = img.width > img.height; });
+        layout();
+        window.addEventListener("resize", layout);
+      }
+    }
+
+    imgs.forEach(function (img) {
+      if (img.width > 0 && img.height > 0) { countDown(); }
+      else { img.addEventListener("load", countDown);
+             img.addEventListener("error", countDown); }
+    });
+  });
+</script>

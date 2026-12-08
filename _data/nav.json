@@ -4,15 +4,11 @@
     "path": "/"
   },
   {
-    "title": "projects",
-    "path": "/projects/"
-  },
-  {
-    "title": "about",
-    "path": "/about/"
-  },
-  {
     "title": "pinboard",
     "path": "/pinboard/"
+  },
+  {
+    "title": "my card",
+    "path": "/card/"
   }
 ]

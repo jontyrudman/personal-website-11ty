@@ -239,8 +239,14 @@ section.post-list {
 main#page-home {
   display: grid;
   gap: 1rem;
-  grid-template-areas: "wodm posts";
-  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "about about"
+    "projects wodm";
+  grid-template-columns: 3fr 2fr;
+
+  section#about-summary {
+    grid-area: about;
+  }
 
   section#projects {
     grid-area: projects;
@@ -273,14 +279,11 @@ main#page-home {
     }
   }
 
-  section.post-list {
-    grid-area: posts;
-  }
-
   @media (width < $small-device-width) {
     grid-template-areas:
-      "wodm"
-      "posts";
+      "about"
+      "projects"
+      "wodm";
     grid-template-columns: 1fr;
   }
 }
@@ -333,32 +336,59 @@ main#post {
 
 main#gallery {
   #gallery-grid {
-    display: grid;
-    grid-template-columns: auto auto;
+    display: flex;
+    flex-direction: column;
     gap: 1rem;
-    justify-content: center;
-    align-items: baseline;
 
-    .gallery-card {
-      max-width: 333px;
+    .mosaic-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      width: 100%;
+      max-width: calc(333px * 2 + 1rem);
 
-      img {
-        vertical-align: middle;
-        margin-bottom: 1rem;
-        width: 333px;
-      }
-    }
-
-    @media (width < $small-device-width) {
-      grid-template-columns: auto;
-
-      .gallery-card {
-        max-width: 250px;
+      .mosaic-item {
+        box-sizing: border-box;
+        padding: 0;
+        margin: 0;
 
         img {
-          width: 250px;
+          display: block;
+          width: 100%;
+          height: auto;
         }
       }
     }
+
+    .mosaic-row-full {
+      width: 100%;
+      max-width: calc(333px * 2 + 1rem);
+
+      .mosaic-item {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+
+        img {
+          display: block;
+          width: 100%;
+          height: auto;
+        }
+      }
+    }
+
+    .mosaic-item {
+      box-sizing: border-box;
+      padding: 0;
+      margin: 0;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+
   }
 }
